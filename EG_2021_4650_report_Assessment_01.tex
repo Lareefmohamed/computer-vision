@@ -1,0 +1,174 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\geometry{margin=1in}
+\setstretch{1.1}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\scriptsize,
+    frame=single,
+    breaklines=true,
+    keywordstyle=\color{blue},
+    commentstyle=\color{teal},
+    stringstyle=\color{magenta}
+}
+
+\newcommand{\placeholder}[1]{
+    \fbox{\parbox[c][4.2cm][c]{0.92\linewidth}{\centering #1}}
+}
+
+\begin{document}
+\pagenumbering{gobble}
+
+\begin{titlepage}
+    \centering
+    \includegraphics[width=3cm]{Logo.jpeg}\par\vspace{1cm}
+    {\LARGE \textbf{Department of Electrical and Information Engineering}}\\[0.4cm]
+    {\Large \textbf{University of Ruhuna}}\\[1.2cm]
+    {\Large \textbf{Assessment 01}}\\[0.2cm]
+    {\large \textbf{Image Processing and Computer Vision}}\\[0.2cm]
+    {\large \textbf{EE7204 / EC7205}}\\[4.8cm]
+    {\large \textbf{M.R. Miflal Ahamed}}\\[0.4cm]
+    {\large \textbf{EG/2021/4650}}\\[0.4cm]
+    {\large \textbf{Computer Engineering (CE)}}\\[0.4cm]
+    {\large \textbf{March 01, 2026}}\\
+\end{titlepage}
+
+\clearpage
+\pagenumbering{arabic}
+\tableofcontents
+\clearpage
+
+\section*{Obtained Marks Distribution}
+\begin{center}
+\begin{tabular}{|c|l|c|}
+\hline
+\textbf{Q. No} & \textbf{Description} & \textbf{Marks} \\
+\hline
+1 & Preliminary Question 1 & \\
+2 & Preliminary Question 2 & \\
+3 & Preliminary Question 3 & \\
+4 & Preliminary Question 4 & \\
+5 & Preliminary Question 5 & \\
+6 & Preliminary Question 6 & \\
+7 & Preliminary Question 7 & \\
+8 & Preliminary Question 8 & \\
+9 & Preliminary Question 9 & \\
+10 & Preliminary Question 10 & \\
+11 & Practical Part & \\
+\hline
+\multicolumn{2}{|c|}{\textbf{Total Marks}} & \\
+\hline
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Preliminary Work}
+
+\subsection{Question 1}
+\textbf{Task focus:} Average filtering on \texttt{Image\_1.jpg} using multiple kernel sizes.
+\subsubsection*{Code Snapshot}
+\lstinputlisting{EG_2021_4650_code_Assessment_01/EG_2021_4650_Question_01.py}
+\subsubsection*{Results Placeholder}
+\placeholder{Insert your own filtered outputs for Question 1.}
+\subsubsection*{Notes to Complete}
+Describe the implementation you chose, compare the effect of each kernel size, and comment on smoothing versus detail loss.
+
+\subsection{Question 2}
+\textbf{Task focus:} Add salt-and-pepper noise to \texttt{Image\_2.jpg} and study median filtering.
+\subsubsection*{Code Snapshot}
+\lstinputlisting{EG_2021_4650_code_Assessment_01/EG_2021_4650_Question_02.py}
+\subsubsection*{Results Placeholder}
+\placeholder{Insert noisy images, denoised results, and a metric table for Question 2.}
+\subsubsection*{Notes to Complete}
+Explain the noise model, filtering setup, and how performance changes with kernel size and noise density.
+
+\subsection{Question 3}
+\textbf{Task focus:} Gaussian filtering on \texttt{Image\_3.jpg} with different kernels and sigma values.
+\subsubsection*{Code Snapshot}
+\lstinputlisting{EG_2021_4650_code_Assessment_01/EG_2021_4650_Question_03.py}
+\subsubsection*{Results Placeholder}
+\placeholder{Insert Gaussian blur comparison figures for Question 3.}
+\subsubsection*{Notes to Complete}
+Summarize how kernel size and sigma influence blur strength and structure preservation.
+
+\subsection{Question 4}
+\textbf{Task focus:} Construct Gaussian and Laplacian pyramids from \texttt{Image\_3.jpg}.
+\subsubsection*{Code Snapshot}
+\lstinputlisting{EG_2021_4650_code_Assessment_01/EG_2021_4650_Question_04.py}
+\subsubsection*{Results Placeholder}
+\placeholder{Insert pyramid levels and brief interpretation for Question 4.}
+\subsubsection*{Notes to Complete}
+Describe the pyramid generation process and what each level reveals about scale and spatial detail.
+
+\subsection{Question 5}
+\textbf{Task focus:} Compare custom-style implementations with built-in filtering functions.
+\subsubsection*{Code Snapshot}
+\lstinputlisting{EG_2021_4650_code_Assessment_01/EG_2021_4650_Question_05.py}
+\subsubsection*{Results Placeholder}
+\placeholder{Insert difference images and comparison metrics for Question 5.}
+\subsubsection*{Notes to Complete}
+Report the agreement or mismatch between both approaches and explain the likely causes.
+
+\subsection{Question 6}
+\textbf{Task focus:} Form an altered image and reconstruct a smoothed result using wavelets.
+\subsubsection*{Code Snapshot}
+\lstinputlisting{EG_2021_4650_code_Assessment_01/EG_2021_4650_Question_06.py}
+\subsubsection*{Results Placeholder}
+\placeholder{Insert original image, modified image, and reconstruction for Question 6.}
+\subsubsection*{Notes to Complete}
+Document the image formation equation and explain why removing detail sub-bands changes the result.
+
+\subsection{Question 7}
+\textbf{Task focus:} Perform wavelet-domain watermark embedding and extraction.
+\subsubsection*{Code Snapshot}
+\lstinputlisting{EG_2021_4650_code_Assessment_01/EG_2021_4650_Question_07.py}
+\subsubsection*{Results Placeholder}
+\placeholder{Insert host image, watermarked image, extracted watermark, and metric values.}
+\subsubsection*{Notes to Complete}
+Explain the embedding rule, the extraction step, and the trade-off between visibility and robustness.
+
+\subsection{Question 8}
+\textbf{Task focus:} Segment target organs from a CT image using thresholding and morphology.
+\subsubsection*{Code Snapshot}
+\lstinputlisting{EG_2021_4650_code_Assessment_01/EG_2021_4650_Question_08.py}
+\subsubsection*{Results Placeholder}
+\placeholder{Insert mask and overlay images for Question 8.}
+\subsubsection*{Notes to Complete}
+State how the mask was formed, how it was cleaned, and where the result still needs refinement.
+
+\subsection{Question 9}
+\textbf{Task focus:} Improve MRI visibility with enhancement and denoising methods.
+\subsubsection*{Code Snapshot}
+\lstinputlisting{EG_2021_4650_code_Assessment_01/EG_2021_4650_Question_09.py}
+\subsubsection*{Results Placeholder}
+\placeholder{Insert enhancement outputs for Question 9.}
+\subsubsection*{Notes to Complete}
+Compare histogram equalization, contrast stretching, and noise reduction in terms of diagnostic clarity.
+
+\subsection{Question 10}
+\textbf{Task focus:} Apply morphology to \texttt{Image\_6.jpg} and measure binary-shape properties.
+\subsubsection*{Code Snapshot}
+\lstinputlisting{EG_2021_4650_code_Assessment_01/EG_2021_4650_Question_10.py}
+\subsubsection*{Results Placeholder}
+\placeholder{Insert binary image, morphology outputs, and feature table for Question 10.}
+\subsubsection*{Notes to Complete}
+Explain how each morphological operation changes the segmented region and how the area/perimeter values shift.
+
+\clearpage
+\section{Practical Part}
+\textbf{Task focus:} Retinal vessel segmentation on the provided validation and design datasets.
+\subsubsection*{Code Snapshot}
+\lstinputlisting{EG_2021_4650_Code_Preliminary_Assessment_01.py}
+\subsubsection*{Results Placeholder}
+\placeholder{Insert your own pipeline diagram, sample predictions, and validation metrics here.}
+\subsubsection*{Notes to Complete}
+Document preprocessing, segmentation logic, post-processing, and the evaluation protocol used for Dice and Jaccard measurements.
+
+\end{document}

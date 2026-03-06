@@ -1,0 +1,59 @@
+# Python cache / virtualenv
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Tooling caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+%OUTDIR%/
+
+# Generated outputs and archives
+final_outputs/
+*.zip
+*.tmp
+
+# Large local datasets (keep out of git)
+IPCV_ ASSIGNMENT_01_DATABASE/
+eDrive/Desktop/Computer Vision Assignment$ git push origin m
+ain
+Username for 'https://github.com': lareefmohamed
+Password for 'https://lareefmohamed@github.com':
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/Lareefmohamed/computer-vision.git/'
+lareef-mohamed@LAREEF:/mnt/c/Users/laree/OneDrive/Desktop/Computer Vision Assignment$ 
