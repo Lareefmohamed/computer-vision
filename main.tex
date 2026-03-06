@@ -1,0 +1,512 @@
+﻿\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{listings}
+\usepackage{xcolor}
+\geometry{margin=1in}
+
+\setstretch{1.12}
+\titleformat{\section}{\large\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{1em}{}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\scriptsize,
+    frame=single,
+    breaklines=true,
+    keywordstyle=\color{blue},
+    commentstyle=\color{teal},
+    stringstyle=\color{magenta}
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \includegraphics[width=3cm]{Logo.jpeg}\par\vspace{1cm}
+    {\LARGE \textbf{Department of Electrical and Information Engineering}}\\[0.4cm]
+    {\Large \textbf{University of Ruhuna}}\\[1.2cm]
+    {\Large \textbf{Assessment 01}}\\[0.2cm]
+    {\large \textbf{Image Processing and Computer Vision}}\\[0.2cm]
+    {\large \textbf{EE7204 / EC7205}}\\[5cm]
+
+    {\large \textbf{Lareef J.M.}}\\[0.4cm]
+    {\large \textbf{EG\_2021\_4644}}\\[0.4cm]
+    {\large \textbf{Computer Engineering (CE)}}\\[0.4cm]
+    {\large \textbf{March 01, 2026}}\\
+\end{titlepage}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Contents}
+\label{contents}
+\tableofcontents
+\clearpage
+
+\section*{Obtained Marks Distribution}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|c|l|c|}
+\hline
+\textbf{Q. No} & \textbf{Description} & \textbf{Marks} \\
+\hline
+1 & Preliminary Question 1 &  \\
+2 & Preliminary Question 2 &  \\
+3 & Preliminary Question 3 &  \\
+4 & Preliminary Question 4 &  \\
+5 & Preliminary Question 5 &  \\
+6 & Preliminary Question 6 &  \\
+7 & Preliminary Question 7 &  \\
+8 & Preliminary Question 8 &  \\
+9 & Preliminary Question 9 &  \\
+10 & Preliminary Question 10 & \\
+\hline
+11 & Practical Part & \\
+\hline
+\multicolumn{2}{|c|}{\textbf{Total Marks}} & \\
+\hline
+\end{tabular}
+\caption{Marks allocation}
+\end{table}
+
+\newpage
+\section{Preliminary Work}
+
+\subsection{Question 1}
+\subsubsection*{Code Snapshot}
+\lstinputlisting{code_files/EG_2021_4644_Question_01.py}
+
+Average filtering was applied on Image 1 using kernels $3 \times 3$, $5 \times 5$, $11 \times 11$, and $15 \times 15$.
+\begin{figure}[H]
+\centering
+\begin{tabular}{cc}
+\includegraphics[width=0.42\textwidth]{final_outputs/Q01/Q1_original_gray.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q01/Q1_average_k3.png} \\
+(a) Original & (b) Average $3 \times 3$ \\[3pt]
+\includegraphics[width=0.42\textwidth]{final_outputs/Q01/Q1_average_k5.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q01/Q1_average_k11.png} \\
+(c) Average $5 \times 5$ & (d) Average $11 \times 11$ \\[3pt]
+\multicolumn{2}{c}{\includegraphics[width=0.42\textwidth]{final_outputs/Q01/Q1_average_k15.png}} \\
+\multicolumn{2}{c}{(e) Average $15 \times 15$}
+\end{tabular}
+\caption{Question 1 outputs}
+\label{fig:q1_outputs}
+\end{figure}
+\textbf{Observation:} Figure~\ref{fig:q1_outputs} shows a clear progression from mild smoothing at $3 \times 3$ to strong blur at $15 \times 15$. Fine textures on leaf surfaces and water droplets are gradually suppressed, and edge transitions become wider as kernel size increases. The $5 \times 5$ result is a moderate case, while $11 \times 11$ and $15 \times 15$ prioritize smoothness over detail.
+
+\textbf{Discussion:} Compared with the median-filtered results in Figure~\ref{fig:q2_outputs}, average filtering reduces noise but also blurs true edges because all pixels in the window contribute equally. This makes the method suitable for gentle low-pass smoothing, but less suitable for impulse-noise-heavy images or edge-sensitive applications.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\clearpage
+\subsection{Question 2}
+\subsubsection*{Code Snapshot}
+\lstinputlisting{code_files/EG_2021_4644_Question_02.py}
+
+Salt-and-pepper noise was added to $10\%$ and $20\%$ of pixels in Image 2, followed by median filtering.
+\begin{figure}[H]
+\centering
+\begin{tabular}{cc}
+\includegraphics[width=0.42\textwidth]{final_outputs/Q02/Q2_noisy_10pct.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q02/Q2_noisy_20pct.png} \\
+(a) Noisy $10\%$ & (b) Noisy $20\%$ \\[3pt]
+\includegraphics[width=0.42\textwidth]{final_outputs/Q02/Q2_median_10pct_k3.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q02/Q2_median_10pct_k5.png} \\
+(c) Median $10\%$, $3 \times 3$ & (d) Median $10\%$, $5 \times 5$ \\[3pt]
+\includegraphics[width=0.42\textwidth]{final_outputs/Q02/Q2_median_10pct_k11.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q02/Q2_median_20pct_k3.png} \\
+(e) Median $10\%$, $11 \times 11$ & (f) Median $20\%$, $3 \times 3$ \\[3pt]
+\includegraphics[width=0.42\textwidth]{final_outputs/Q02/Q2_median_20pct_k5.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q02/Q2_median_20pct_k11.png} \\
+(g) Median $20\%$, $5 \times 5$ & (h) Median $20\%$, $11 \times 11$
+\end{tabular}
+\caption{Question 2 outputs}
+\label{fig:q2_outputs}
+\end{figure}
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Noise (\%)} & \textbf{Kernel} & \textbf{PSNR vs Original (dB)} \\
+\hline
+10 & 3 & 29.9567 \\
+10 & 5 & 27.7141 \\
+10 & 11 & 24.5794 \\
+20 & 3 & 28.0112 \\
+20 & 5 & 27.3582 \\
+20 & 11 & 24.4878 \\
+\hline
+\end{tabular}
+\caption{Median filtering quality values}
+\label{tab:q2_metrics}
+\end{table}
+\textbf{Observation:} In Figure~\ref{fig:q2_outputs}(a) and (b), the $20\%$ noisy image has visibly denser salt-and-pepper corruption than the $10\%$ case. Median filtering at $3 \times 3$ and $5 \times 5$ removes a large portion of impulses while preserving facial boundaries, but $11 \times 11$ introduces noticeable softening of hair and skin textures. The same trend appears for both noise levels, with stronger denoising at the cost of detail.
+
+\textbf{Discussion:} Table~\ref{tab:q2_metrics} supports this visual behavior: PSNR decreases as kernel size increases, even when noise visually reduces, because over-smoothing increases distortion from the original. Relative to average filtering in Figure~\ref{fig:q1_outputs}, the median operator is more robust to impulse noise and better preserves structural edges.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\clearpage
+\subsection{Question 3}
+\subsubsection*{Code Snapshot}
+\lstinputlisting{code_files/EG_2021_4644_Question_03.py}
+
+Gaussian filtering was applied on Image 3 with different kernels and $\sigma$ values.
+\begin{figure}[H]
+\centering
+\begin{tabular}{cc}
+\includegraphics[width=0.42\textwidth]{final_outputs/Q03/Q3_original_resized_gray.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q03/Q3_gaussian_k3_sigma0.8.png} \\
+(a) Original & (b) $3 \times 3$ \\[3pt]
+\includegraphics[width=0.42\textwidth]{final_outputs/Q03/Q3_gaussian_k5_sigma0.8.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q03/Q3_gaussian_k11_sigma1.8.png} \\
+(c) $5 \times 5$ & (d) $11 \times 11$ \\[3pt]
+\includegraphics[width=0.42\textwidth]{final_outputs/Q03/Q3_gaussian_k15_sigma2.5.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q03/Q3_sigma_variation_k11_sigma3.0.png} \\
+(e) $15 \times 15$ & (f) $11 \times 11$ with higher $\sigma$
+\end{tabular}
+\caption{Question 3 outputs}
+\label{fig:q3_outputs}
+\end{figure}
+\textbf{Observation:} Figure~\ref{fig:q3_outputs} confirms that blur strength increases with both kernel size and $\sigma$. The $3 \times 3$ case preserves most boundaries, $5 \times 5$ gives moderate smoothing, and $11 \times 11$ to $15 \times 15$ increasingly suppress fine texture and local contrast. The comparison between (d) and (f) shows that even with the same $11 \times 11$ kernel, a higher $\sigma$ further spreads smoothing and reduces detail.
+
+\textbf{Discussion:} Compared with the average-filter trend in Figure~\ref{fig:q1_outputs}, Gaussian filtering provides smoother transitions due to weighted neighborhood contribution, so visual artifacts are reduced. For downstream multi-scale analysis such as the pyramid in Figure~\ref{fig:q4_gaussian}, mid-range Gaussian settings provide a practical balance between anti-aliasing and detail retention.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\clearpage
+\subsection{Question 4}
+\subsubsection*{Code Snapshot}
+\lstinputlisting{code_files/EG_2021_4644_Question_04.py}
+
+Three-level Gaussian and Laplacian pyramids were generated using a $5 \times 5$ Gaussian kernel ($\sigma=1.0$).
+\begin{figure}[H]
+\centering
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{final_outputs/Q04/Q4_gaussian_level0.png} &
+\includegraphics[width=0.22\textwidth]{final_outputs/Q04/Q4_gaussian_level1.png} &
+\includegraphics[width=0.22\textwidth]{final_outputs/Q04/Q4_gaussian_level2.png} &
+\includegraphics[width=0.22\textwidth]{final_outputs/Q04/Q4_gaussian_level3.png} \\
+G0 & G1 & G2 & G3
+\end{tabular}
+\caption{Gaussian pyramid levels}
+\label{fig:q4_gaussian}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{final_outputs/Q04/Q4_laplacian_level0.png} &
+\includegraphics[width=0.22\textwidth]{final_outputs/Q04/Q4_laplacian_level1.png} &
+\includegraphics[width=0.22\textwidth]{final_outputs/Q04/Q4_laplacian_level2.png} &
+\includegraphics[width=0.22\textwidth]{final_outputs/Q04/Q4_laplacian_residual_level3.png} \\
+L0 & L1 & L2 & Residual
+\end{tabular}
+\caption{Laplacian pyramid levels}
+\label{fig:q4_laplacian}
+\end{figure}
+\textbf{Observation:} Figure~\ref{fig:q4_gaussian} shows progressive scale reduction from G0 to G3, where fine image details disappear while global scene structure remains. Figure~\ref{fig:q4_laplacian} shows corresponding band-pass components: L0--L2 emphasize edge/detail content at each scale, and the residual captures coarse low-frequency information.
+
+\textbf{Discussion:} Together, Figures~\ref{fig:q4_gaussian} and \ref{fig:q4_laplacian} demonstrate how pyramid decomposition separates information by spatial frequency and scale. The $5 \times 5$ Gaussian pre-smoothing is appropriate because weaker smoothing can cause aliasing during downsampling, while stronger smoothing would remove too much informative detail before decomposition.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\clearpage
+\subsection{Question 5}
+\subsubsection*{Code Snapshot}
+\lstinputlisting{code_files/EG_2021_4644_Question_05.py}
+
+For Q1--Q3, the largest-kernel output from self-implementation ($A$) and in-built style implementation ($B$) were compared using $(A-B)$.
+\begin{figure}[H]
+\centering
+\begin{tabular}{ccc}
+\includegraphics[width=0.30\textwidth]{final_outputs/Q05/Q5_diff_average_15.png} &
+\includegraphics[width=0.30\textwidth]{final_outputs/Q05/Q5_diff_median_11.png} &
+\includegraphics[width=0.30\textwidth]{final_outputs/Q05/Q5_diff_gaussian_15.png} \\
+Average diff & Median diff & Gaussian diff
+\end{tabular}
+\caption{Absolute difference maps}
+\label{fig:q5_diff}
+\end{figure}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Operation} & \textbf{Mean Diff} & \textbf{Max Diff} \\
+\hline
+Average ($k=15$) & 0.0971 & 18 \\
+Median ($k=11$) & 0.0000 & 0 \\
+Gaussian ($k=15$) & 0.0000 & 0 \\
+\hline
+\end{tabular}
+\caption{Q5 numeric comparison}
+\label{tab:q5_numeric}
+\end{table}
+\textbf{Observation:} Figure~\ref{fig:q5_diff} is mostly dark across all three operations, indicating close agreement between self-implemented and in-built style outputs. The average-filter difference map has faint non-zero regions near edges, while median and Gaussian differences are visually near zero. This indicates implementation consistency for the tested configurations.
+
+\textbf{Discussion:} Table~\ref{tab:q5_numeric} quantifies the same point: average filtering has a very small mean difference (0.0971) and limited maximum difference (18), while median and Gaussian are exactly zero in this test. Compared with the strong visual changes in Figures~\ref{fig:q1_outputs} and \ref{fig:q3_outputs}, these implementation-level differences are practically insignificant.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\clearpage
+\subsection{Question 6}
+\subsubsection*{Code Snapshot}
+\lstinputlisting{code_files/EG_2021_4644_Question_06.py}
+
+The operation $I' = I + SP + L(I)$ was formed, then one-level Haar DWT was performed and high-frequency bands were removed before reconstruction.
+\begin{figure}[H]
+\centering
+\begin{tabular}{ccc}
+\includegraphics[width=0.30\textwidth]{final_outputs/Q06/Q6_I_original.png} &
+\includegraphics[width=0.30\textwidth]{final_outputs/Q06/Q6_I_prime.png} &
+\includegraphics[width=0.30\textwidth]{final_outputs/Q06/Q6_wavelet_smooth_reconstruction.png} \\
+(a) $I$ & (b) $I'$ & (c) Reconstructed smooth image
+\end{tabular}
+\caption{Question 6 outputs}
+\label{fig:q6_outputs}
+\end{figure}
+\textbf{Observation:} In Figure~\ref{fig:q6_outputs}, $I'$ in (b) appears noisier than the original $I$ in (a) because salt-and-pepper noise and Laplacian enhancement increase high-frequency energy. After setting high-frequency wavelet sub-bands to zero, the reconstructed image in (c) becomes visibly smoother with reduced noise and preserved coarse structures. Fine edges and micro-texture, however, are weakened.
+
+\textbf{Discussion:} This behavior is consistent with frequency-domain denoising: high-frequency suppression removes both noise and some useful edge detail. Compared with Gaussian smoothing trends in Figure~\ref{fig:q3_outputs}, wavelet-domain suppression can produce stronger smoothing of noisy components while keeping large structures relatively stable.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\clearpage
+\subsection{Question 7}
+\subsubsection*{Code Snapshot}
+\lstinputlisting{code_files/EG_2021_4644_Question_07.py}
+
+DWT watermarking was applied on Image 3 using the Haar transform (embedding in the LL band and inverse transform).
+\begin{figure}[H]
+\centering
+\begin{tabular}{cc}
+\includegraphics[width=0.42\textwidth]{final_outputs/Q07/Q7_host.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q07/Q7_watermarked.png} \\
+(a) Host image & (b) Watermarked image \\[3pt]
+\includegraphics[width=0.42\textwidth]{final_outputs/Q07/Q7_extracted_watermark.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q07/Q7_host_minus_watermarked_absdiff.png} \\
+(c) Extracted watermark & (d) Absolute difference
+\end{tabular}
+\caption{Question 7 outputs}
+\label{fig:q7_outputs}
+\end{figure}
+\textbf{Metric:} PSNR(host, watermarked) $= 30.1054$ dB.\\
+\textbf{Observation:} Figure~\ref{fig:q7_outputs}(a) and (b) are visually very similar, which matches the moderate imperceptibility level suggested by the 30.1054 dB PSNR. The absolute-difference map in (d) contains low-amplitude distributed changes rather than strong localized artifacts. The extracted watermark in (c) remains recognizable, indicating successful embedding and recovery.
+
+\textbf{Discussion:} The current setting provides a practical compromise between invisibility and recoverability. Compared with the stronger visual changes in Figure~\ref{fig:q6_outputs}(b), watermark embedding modifies content much less; increasing embedding strength would likely improve extraction robustness but reduce visual quality.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\clearpage
+\subsection{Question 8}
+\subsubsection*{Code Snapshot}
+\lstinputlisting{code_files/EG_2021_4644_Question_08.py}
+
+Organs of interest were isolated in CT image 4 using intensity range thresholding and morphological cleanup.
+\begin{figure}[H]
+\centering
+\begin{tabular}{cc}
+\includegraphics[width=0.42\textwidth]{IPCV_ ASSIGNMENT_01_DATABASE/Images_ For_Preliminary_Part/Image_4.jpg} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q08/Q8_organs_overlay.png} \\
+(a) Original CT & (b) Organ overlay
+\end{tabular}
+\caption{Question 8 result}
+\label{fig:q8_result}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{final_outputs/Q08/Q8_organs_mask.png}
+\caption{Isolated organ mask}
+\label{fig:q8_mask}
+\end{figure}
+\textbf{Observation:} Figure~\ref{fig:q8_result}(b) and Figure~\ref{fig:q8_mask} show that intensity thresholding with morphology isolates major organ regions while suppressing large background portions and small artifacts. Large structures are retained with relatively continuous boundaries, though some low-contrast regions remain partially fragmented or merged.
+
+\textbf{Discussion:} Similar to morphological behavior seen in Figure~\ref{fig:q10_morph}, opening and closing are effective for removing isolated noise and improving region connectivity. Final quality is still sensitive to threshold selection; adaptive/local threshold strategies could further improve separation in unevenly illuminated areas.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\clearpage
+\subsection{Question 9}
+\subsubsection*{Code Snapshot}
+\lstinputlisting{code_files/EG_2021_4644_Question_09.py}
+
+Image 5 MRI was enhanced using histogram equalization, contrast stretching, and Gaussian filtering.
+\begin{figure}[H]
+\centering
+\begin{tabular}{cc}
+\includegraphics[width=0.42\textwidth]{final_outputs/Q09/Q9_original_mri.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q09/Q9_histogram_equalization.png} \\
+(a) Original & (b) Histogram equalization \\[3pt]
+\includegraphics[width=0.42\textwidth]{final_outputs/Q09/Q9_contrast_stretching.png} &
+\includegraphics[width=0.42\textwidth]{final_outputs/Q09/Q9_noise_reduction_gaussian.png} \\
+(c) Contrast stretching & (d) Gaussian noise reduction
+\end{tabular}
+\caption{Question 9 outputs}
+\label{fig:q9_outputs}
+\end{figure}
+\textbf{Observation:} In Figure~\ref{fig:q9_outputs}, histogram equalization (b) increases global contrast but also amplifies noise and local intensity fluctuations. Contrast stretching (c) provides clearer anatomical visibility with more controlled enhancement, while Gaussian denoising (d) reduces graininess but softens boundaries. This makes (c) the most balanced single-step result for this sample.
+
+\textbf{Discussion:} Compared with the blur progression in Figure~\ref{fig:q3_outputs}, the denoised image in Figure~\ref{fig:q9_outputs}(d) follows the same noise-detail trade-off. A combined approach, such as mild denoising followed by contrast stretching, would likely provide better readability than either operation alone.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\clearpage
+\subsection{Question 10}
+\subsubsection*{Code Snapshot}
+\lstinputlisting{code_files/EG_2021_4644_Question_10.py}
+
+Morphological operations were applied after binarizing Image 6.
+\begin{figure}[H]
+\centering
+\begin{tabular}{ccc}
+\includegraphics[width=0.30\textwidth]{final_outputs/Q10/Q10_binary.png} &
+\includegraphics[width=0.30\textwidth]{final_outputs/Q10/Q10_erosion.png} &
+\includegraphics[width=0.30\textwidth]{final_outputs/Q10/Q10_dilation.png} \\
+Binary & Erosion & Dilation \\[3pt]
+\includegraphics[width=0.30\textwidth]{final_outputs/Q10/Q10_opening.png} &
+\includegraphics[width=0.30\textwidth]{final_outputs/Q10/Q10_closing.png} &
+ \\
+Opening & Closing &
+\end{tabular}
+\caption{Question 10 morphological outputs}
+\label{fig:q10_morph}
+\end{figure}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Operation} & \textbf{Area (pixels)} & \textbf{Perimeter (pixels)} \\
+\hline
+Binary & 100065 & 59811 \\
+Erosion & 40254 & 13276 \\
+Dilation & 239845 & 135200 \\
+Opening & 55129 & 14875 \\
+Closing & 104645 & 61880 \\
+\hline
+\end{tabular}
+\caption{Morphological feature comparison}
+\label{tab:q10_features}
+\end{table}
+\textbf{Observation:} Figure~\ref{fig:q10_morph} shows expected morphological behavior: erosion contracts objects and removes thin structures, while dilation expands regions and bridges narrow breaks. Opening removes small isolated components, and closing fills small holes/gaps, producing cleaner connected shapes. The area and perimeter changes in Table~\ref{tab:q10_features} align with these visual effects.
+
+\textbf{Discussion:} Table~\ref{tab:q10_features} confirms erosion gives the smallest area and dilation the largest, with opening and closing acting as balanced refinements around the binary baseline. Compared with mask refinement in Figure~\ref{fig:q8_mask}, these operators are reliable post-processing tools when structuring-element size is matched to artifact scale.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\clearpage
+\section{Practical Work}
+\subsection{Introduction}
+This work targets retinal vessel segmentation in fundus images using a non-AI classical pipeline. The method is designed on the 200-image design set and validated on a 50-image subset from the annotated validation set using Dice and Jaccard overlap metrics.
+\subsubsection*{Code Snapshot (Practical Part)}
+\lstinputlisting{code_files/EG_2021_4644_Question_11.py}
+
+\subsection{Flow Diagram of the Image Processing Pipeline}
+\begin{figure}[H]
+\centering
+\fbox{
+\parbox{0.92\textwidth}{
+\centering
+\textbf{Fundus Image}
+$\rightarrow$ \textbf{Green Channel}
+$\rightarrow$ \textbf{ROI Masking}
+$\rightarrow$ \textbf{Histogram Equalization}
+$\rightarrow$ \textbf{Dark-Line Enhancement}
+$\rightarrow$ \textbf{Otsu Thresholding}
+$\rightarrow$ \textbf{Morphological Cleanup}
+$\rightarrow$ \textbf{Vessel Mask}
+}
+}
+\caption{Classical vessel segmentation pipeline}
+\label{fig:practical_pipeline}
+\end{figure}
+
+\section{Introduction and Stepwise Justification of the Selected Pipeline}
+The green channel is used because vessels show strongest contrast there. ROI masking removes dark non-retinal background. Histogram equalization improves global contrast. Dark-line enhancement amplifies vessel-like patterns by subtracting local background. Otsu thresholding gives an adaptive binary vessel map. Opening, closing, and small-component removal reduce false positives and preserve connected vessels.
+\clearpage
+\section{Expected Results for 10 Images}
+\begin{figure}[H]
+\centering
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{ccc}
+\textbf{Original} & \textbf{Result} & \textbf{Ground Truth} \\[4pt]
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/1_A_original.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/1_A_result.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/1_A_gt.png} \\[4pt]
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/10_A_original.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/10_A_result.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/10_A_gt.png} \\[4pt]
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/100_A_original.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/100_A_result.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/100_A_gt.png} \\[4pt]
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/11_A_original.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/11_A_result.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/11_A_gt.png}
+\end{tabular}
+\caption{Sample results }
+\label{fig:practical_samples_1}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{ccc}
+\textbf{Original} & \textbf{Result} & \textbf{Ground Truth} \\[4pt]
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/12_A_original.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/12_A_result.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/12_A_gt.png} \\[4pt]
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/13_A_original.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/13_A_result.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/13_A_gt.png} \\[4pt]
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/14_A_original.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/14_A_result.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/14_A_gt.png} \\[4pt]
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/15_A_original.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/15_A_result.png} &
+\includegraphics[width=0.24\textwidth]{final_outputs/Practical/sample_10/15_A_gt.png}
+\end{tabular}
+\caption{Sample results}
+\label{fig:practical_samples_2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{ccc}
+\textbf{Original} & \textbf{Result} & \textbf{Ground Truth} \\[4pt]
+\includegraphics[width=0.23\textwidth]{final_outputs/Practical/sample_10/16_A_original.png} &
+\includegraphics[width=0.23\textwidth]{final_outputs/Practical/sample_10/16_A_result.png} &
+\includegraphics[width=0.23\textwidth]{final_outputs/Practical/sample_10/16_A_gt.png} \\[4pt]
+\includegraphics[width=0.23\textwidth]{final_outputs/Practical/sample_10/17_A_original.png} &
+\includegraphics[width=0.23\textwidth]{final_outputs/Practical/sample_10/17_A_result.png} &
+\includegraphics[width=0.23\textwidth]{final_outputs/Practical/sample_10/17_A_gt.png}
+\end{tabular}
+\caption{Sample results}
+\label{fig:practical_samples_3}
+\end{figure}
+
+\clearpage
+\section{Results}
+Average validation results from 50 images are shown below.
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Metric} & \textbf{Value} \\
+\hline
+Average Dice & 0.792196 \\
+Average Jaccard & 0.656143 \\
+Dice min / max & 0.5102 / 0.9342 \\
+Jaccard min / max & 0.3428 / 0.8651 \\
+Validation images used & 50 \\
+Design images processed & 200 \\
+\hline
+\end{tabular}
+\caption{Quantitative segmentation performance}
+\label{tab:practical_metrics}
+\end{table}
+
+\hyperref[contents]{\small Back to Table of Contents}
+
+\section{Discussion}
+In Figures~\ref{fig:practical_samples_1}, \ref{fig:practical_samples_2}, and \ref{fig:practical_samples_3}, the pipeline captures primary vessel trunks and many medium branches, but misses part of the thinnest vessels in low-contrast regions. The quantitative values in Table~\ref{tab:practical_metrics} (average Dice $=0.7922$, average Jaccard $=0.6561$) indicate strong overlap on major and medium vessel structures, with remaining errors concentrated in very thin peripheral vessels.
+
+The flow in Figure~\ref{fig:practical_pipeline} is computationally simple and interpretable, but each stage is sensitive to illumination variation and local contrast differences. Similar to the threshold-and-morphology behavior observed in Figure~\ref{fig:q8_mask} and Figure~\ref{fig:q10_morph}, post-processing improves continuity but can still introduce false positives near bright retinal regions. Better local contrast normalization and multi-scale vessel enhancement would likely improve thin-vessel recall while keeping the method non-AI.
+
+\end{document}
